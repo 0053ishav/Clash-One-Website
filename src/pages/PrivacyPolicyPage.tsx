@@ -1,6 +1,12 @@
 import { ContentPage } from "../components/layout/ContentPage";
 
-interface PolicySection {\n  heading: string;\n  paragraphs: string[];\n  link?: { href: string; label: string };\n}\n\nconst sections: PolicySection[] = [
+interface PolicySection {
+  heading: string;
+  paragraphs: string[];
+  link?: { href: string; label: string };
+}
+
+const sections: PolicySection[] = [
   {
     heading: "1. About this policy",
     paragraphs: [
