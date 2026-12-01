@@ -18,7 +18,7 @@ export function TownHallArtwork({ level, className = "", priority = false }: Tow
           alt={`Clash of Clans Town Hall level ${level}`}
           width="640"
           height="640"
-          loading={priority ? "eager" : "lazy"}
+          loading="eager"
           fetchPriority={priority ? "high" : "auto"}
           decoding="async"
           onError={() => setFailed(true)}
