@@ -1,6 +1,7 @@
 import { SiteFooter } from "../components/layout/SiteFooter";
 import { SiteHeader } from "../components/layout/SiteHeader";
-import { Seo, homeStructuredData } from "../components/seo/Seo";
+import { Seo } from "../components/seo/Seo";
+import { homeStructuredData } from "../components/seo/structuredData";
 import { ScrollProgress } from "../components/scroll/ScrollProgress";
 import { ClosingSection } from "../components/sections/ClosingSection";
 import { FeatureSection } from "../components/sections/FeatureSection";
