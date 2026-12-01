@@ -31,6 +31,7 @@ export function FeaturesPage() {
   return (
     <ContentPage
       eyebrow="THE CLASH ONE TOOLKIT"
+      pageTitle="Features | Clash One"
       title={<>Your village.<br /><em>One clear picture.</em></>}
       description="Clash One brings village progression, account management, and quick status checks together in an Android companion built for the long game."
     >
