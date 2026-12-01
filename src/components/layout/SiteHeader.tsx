@@ -7,7 +7,7 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <a className="brand" href="#home" aria-label="Clash One home" onClick={closeMenu}>
+      <a className="brand" href="/" aria-label="Clash One home" onClick={closeMenu}>
         <span className="brand-mark">C1</span>
         <span className="brand-name">CLASH ONE</span>
       </a>
@@ -23,9 +23,10 @@ export function SiteHeader() {
         <span />
       </button>
       <nav id="site-navigation" className={`site-navigation ${menuOpen ? "is-open" : ""}`}>
-        <a href="#journey" onClick={closeMenu}>The journey</a>
-        <a href="#features" onClick={closeMenu}>What it does</a>
-        <a href="#about" onClick={closeMenu}>About</a>
+        <a href="/#journey" onClick={closeMenu}>The journey</a>
+        <a href="/features" onClick={closeMenu}>Features</a>
+        <a href="/guides" onClick={closeMenu}>Guides</a>
+        <a href="/about" onClick={closeMenu}>About</a>
         <a className="header-cta" href="https://play.google.com/store/apps/details?id=com.strngelabs.clashone" target="_blank" rel="noreferrer" onClick={closeMenu}>
           Get the app <span aria-hidden="true">↗</span>
         </a>
