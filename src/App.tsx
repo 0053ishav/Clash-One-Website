@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 const TOWN_HALL_BASE = 'https://cdn.clashwidget.online/v2/home/townhalls'
@@ -56,8 +56,6 @@ function App() {
   }, [])
 
   const currentScene = scenes[activeScene] ?? scenes[0]
-  const activeVillager = useMemo(() => currentScene.villager, [currentScene])
-
   const markImageFailed = (level: number) => {
     setFailedImages((previous) => new Set(previous).add(level))
   }
@@ -132,7 +130,7 @@ function App() {
                   </figure>
                 ))}
               </div>
-              {activeVillager === scene.villager && scene.villager && (
+              {activeScene === index && scene.villager && (
                 <div className="villager-placeholder" key={scene.villager} aria-label="Villager character placeholder">
                   <div className="villager-speech">Another chapter. Another upgrade.</div>
                   <img src={getVillagerUrl(scene.villager)} alt="Villager character placeholder" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} />
