@@ -10,8 +10,9 @@ export function SiteFooter() {
         <a href="/features">Features</a>
         <a href="/guides">Guides</a>
         <a href="/about">About</a>
-        <a href="https://clashwidget.online/apps/clash-one/privacy">Privacy</a>
-        <a href="https://clashwidget.online/apps/clash-one/terms">Terms</a>
+        <a href="/privacy-policy">Privacy</a>
+        <a href="/terms-of-service">Terms</a>
+        <a href="/delete-account">Delete account</a>
         <a href="mailto:support@clashwidget.online">Support</a>
       </nav>
       <span className="copyright">© {new Date().getFullYear()} Strnge Labs</span>
