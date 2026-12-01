@@ -38,6 +38,21 @@ const routes = [
     path: "/guides/widgets-and-notifications",
     title: "Clash of Clans Upgrade Widgets & Notifications | Clash One",
     description: "Learn how to add Clash One widgets to your Android home screen and troubleshoot upgrade completion notifications."
+  },
+  {
+    path: "/privacy-policy",
+    title: "Privacy Policy | Clash One",
+    description: "Read how Clash One and Strnge Labs handle app information, account data, analytics, advertising, and privacy requests."
+  },
+  {
+    path: "/terms-of-service",
+    title: "Terms of Service | Clash One",
+    description: "Read the terms governing use of the Clash One independent Clash of Clans companion app."
+  },
+  {
+    path: "/delete-account",
+    title: "Request Account Deletion | Clash One",
+    description: "Learn how to request deletion of your Clash One account and associated cloud data."
   }
 ];
 
