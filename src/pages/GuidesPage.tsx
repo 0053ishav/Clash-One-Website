@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { ContentPage } from "../components/layout/ContentPage";
 import { guides } from "../data/guides";
 
@@ -15,7 +14,7 @@ export function GuidesPage() {
             <span className="guide-index">GUIDE 0{index + 1} <i /> {guide.readTime.toUpperCase()}</span>
             <h2>{guide.title}</h2>
             <p>{guide.description}</p>
-            <Link to={`/guides/${guide.slug}`}>Read guide <span aria-hidden="true">↗</span></Link>
+            <a href={`/guides/${guide.slug}`}>Read guide <span aria-hidden="true">↗</span></a>
           </article>
         ))}
       </section>
