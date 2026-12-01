@@ -9,7 +9,13 @@ export function ScrollProgress() {
         const root = document.documentElement;
         const maxScroll = root.scrollHeight - window.innerHeight;
         const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-        root.style.setProperty("--page-progress", String(Math.min(1, Math.max(0, progress))));
+        const hero = document.querySelector<HTMLElement>(".hero-section");
+        const heroProgress = hero
+          ? Math.min(1, Math.max(0, window.scrollY / Math.max(hero.offsetHeight, 1)))
+          : 0;
+
+        root.style.setProperty("--page-progress", String(progress));
+        root.style.setProperty("--hero-progress", String(heroProgress));
       });
     };
 
