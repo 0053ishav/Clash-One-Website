@@ -27,6 +27,7 @@ export const guides: Guide[] = [
       },
       {
         heading: "Import the data",
+        paragraphs: ["Follow these steps to import the village export for the account you want to track."],
         steps: [
           "Open Clash One and start the add-account or account import flow.",
           "In Clash of Clans, use the in-game village data export option and copy the generated JSON.",
