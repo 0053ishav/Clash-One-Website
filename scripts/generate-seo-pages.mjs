@@ -38,6 +38,37 @@ const routes = [
     path: "/guides/widgets-and-notifications",
     title: "Clash of Clans Upgrade Widgets & Notifications | Clash One",
     description: "Learn how to add Clash One widgets to your Android home screen and troubleshoot upgrade completion notifications."
+  },
+  {
+    path: "/privacy-policy",
+    title: "Privacy Policy | Clash One",
+    description: "Learn how Clash One handles account, village, diagnostic, and app usage information."
+  },
+  {
+    path: "/terms-of-service",
+    title: "Terms of Service | Clash One",
+    description: "Read the terms that apply when you use the Clash One companion app."
+  },
+  {
+    path: "/delete-account",
+    title: "Delete Your Clash One Account",
+    description: "Instructions for requesting deletion of your Clash One account and associated cloud data."
+  },
+  {
+    path: "/faq",
+    title: "FAQ | Clash One",
+    description: "Answers about importing village data, managing accounts, widgets, notifications, and Clash One accounts."
+  },
+  {
+    path: "/support",
+    title: "Support | Clash One",
+    description: "Get help with Clash One imports, accounts, Android widgets, notifications, and privacy requests."
+  },
+  {
+    path: "/404",
+    title: "Page not found | Clash One",
+    description: "The page you requested could not be found.",
+    noIndex: true
   }
 ];
 
