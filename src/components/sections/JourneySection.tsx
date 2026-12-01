@@ -72,7 +72,7 @@ export function JourneySection() {
                   </figure>
                 ))}
               </div>
-              {activeScene === index && villager && <VillagerCompanion number={villager.number} message={villager.message} />}
+              {villager && <VillagerCompanion number={villager.number} message={villager.message} active={activeScene === index} />}
             </article>
           );
         })}
