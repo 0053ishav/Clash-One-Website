@@ -80,7 +80,8 @@ for (const route of routes) {
   let html = template
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeAttribute(route.title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeAttribute(route.description)}" />`)
-    .replace(/<meta name="robots"[^>]*>/, `<meta name="robots" content="${route.noIndex ? "noindex, nofollow" : "index, follow, max-image-preview:large"}" />`)\n    .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeAttribute(route.title)}" />`)
+    .replace(/<meta name="robots"[^>]*>/, `<meta name="robots" content="${route.noIndex ? "noindex, nofollow" : "index, follow, max-image-preview:large"}" />`)
+    .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeAttribute(route.title)}" />`)
     .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escapeAttribute(route.description)}" />`)
     .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonical}" />`)
     .replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapeAttribute(route.title)}" />`)
