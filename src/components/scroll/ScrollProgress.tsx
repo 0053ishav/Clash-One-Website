@@ -16,6 +16,10 @@ export function ScrollProgress() {
 
         root.style.setProperty("--page-progress", String(progress));
         root.style.setProperty("--hero-progress", String(heroProgress));
+        root.style.setProperty("--hero-shift", `${heroProgress * 34}px`);
+        root.style.setProperty("--hero-scale", String(1 - heroProgress * 0.035));
+        root.style.setProperty("--hero-copy-shift", `${heroProgress * -18}px`);
+        root.style.setProperty("--hero-copy-opacity", String(1 - heroProgress * 0.22));
       });
     };
 
