@@ -4,6 +4,7 @@ export function AboutPage() {
   return (
     <ContentPage
       eyebrow="WHY CLASH ONE EXISTS"
+      pageTitle="About | Clash One"
       title={<>Less checking.<br /><em>More planning.</em></>}
       description="Clash One is an independent Android companion for Clash of Clans players who want a clearer view of village progression—especially when they manage more than one account."
     >
