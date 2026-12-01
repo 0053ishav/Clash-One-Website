@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "clash-one-website",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/apps/clash-one/privacy",
+      "/apps/clash-one/privacy-policy",
+      "/apps/clash-one/terms",
+      "/apps/clash-one/terms-of-service",
+      "/apps/clash-one/delete-account"
+    ]
+  }
+}
