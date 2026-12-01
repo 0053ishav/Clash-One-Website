@@ -39,7 +39,7 @@ const questions = [
   },
   {
     question: "How can I contact support?",
-    answer: "Email strngeapps@gmail.com with a description of the issue. Include your app version and Android version where relevant, but never send passwords or verification codes."
+    answer: "Email support@clashwidget.online with a description of the issue. Include your app version and Android version where relevant, but never send passwords or verification codes."
   }
 ];
 
