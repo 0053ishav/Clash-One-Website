@@ -19,6 +19,10 @@ function redirectToCanonicalPath(request: Request, destination: string): Respons
   return Response.redirect(target.toString(), 308);
 }
 
+type WorkerHandler = {
+  fetch(request: Request, env: Env): Promise<Response>;
+};
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -37,4 +41,4 @@ export default {
 
     return env.ASSETS.fetch(request);
   },
-} satisfies ExportedHandler<Env>;
+} satisfies WorkerHandler;
