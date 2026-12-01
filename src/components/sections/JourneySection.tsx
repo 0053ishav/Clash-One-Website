@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { TOWN_HALL_SCENES } from "../../data/townHalls";
+import { getVillagerImage, TOWN_HALL_SCENES } from "../../data/townHalls";
+import { preloadImage } from "../../utils/imageCache";
 import { TownHallArtwork } from "../townhall/TownHallArtwork";
 import { VillagerCompanion } from "../townhall/VillagerCompanion";
 
@@ -13,6 +14,13 @@ const villagerMoments: Record<number, { number: number; message: string }> = {
 
 export function JourneySection() {
   const [activeScene, setActiveScene] = useState(0);
+
+  useEffect(() => {
+    // Warm the browser cache for every villager before their scene becomes active.
+    for (const { number } of Object.values(villagerMoments)) {
+      preloadImage(getVillagerImage(number));
+    }
+  }, []);
 
   useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>("[data-journey-scene]");
