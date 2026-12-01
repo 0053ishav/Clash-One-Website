@@ -1,6 +1,7 @@
 import { ContentPage } from "../components/layout/ContentPage";
 
 const SUPPORT_EMAIL = "support@clashwidget.online";
+const COMPANY_EMAIL = "strngeapps@gmail.com";
 
 export function SupportPage() {
   return (
@@ -19,6 +20,7 @@ export function SupportPage() {
             Email support <span aria-hidden="true">↗</span>
           </a>
           <a className="support-email" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+          <p className="support-safety">For Strnge Labs or company enquiries: <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a></p>
         </div>
         <div className="support-card">
           <span className="section-eyebrow">HELP US HELP YOU</span>
