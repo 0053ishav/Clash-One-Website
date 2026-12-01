@@ -1,5 +1,5 @@
 export const TOWN_HALL_ASSET_BASE = "https://cdn.clashwidget.online/v2/home/townhalls";
-export const VILLAGER_ASSET_BASE = "https://cdn.clashwidget.online/v2/home/others/villager";
+export const VILLAGER_ASSET_BASE = "https://cdn.clashwidget.online/v2/home/other/villager";
 
 export interface TownHall {
   readonly level: number;
