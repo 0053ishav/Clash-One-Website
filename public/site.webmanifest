@@ -1,0 +1,12 @@
+{
+  "name": "Clash One",
+  "short_name": "Clash One",
+  "description": "Track Clash of Clans upgrades and village progression.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F6FA",
+  "theme_color": "#F4F6FA",
+  "icons": [
+    { "src": "/icons.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
