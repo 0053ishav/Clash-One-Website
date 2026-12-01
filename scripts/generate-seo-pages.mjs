@@ -1,0 +1,64 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+
+const outputDirectory = "dist";
+const siteUrl = "https://clashwidget.online";
+const routes = [
+  {
+    path: "/",
+    title: "Clash One – Clash of Clans Upgrade Tracker & Village Progress",
+    description: "Track Clash of Clans builders, upgrades, heroes, troops and village progression. Import your village data and manage your progress with Clash One for Android."
+  },
+  {
+    path: "/features",
+    title: "Clash One Features – Village, Builder & Upgrade Tracking",
+    description: "Explore Clash One features for Clash of Clans: village progression, multiple account management, Android widgets, upgrade notifications and progression insights."
+  },
+  {
+    path: "/about",
+    title: "About Clash One – An Independent Clash of Clans Companion",
+    description: "Learn why Strnge Labs built Clash One, an independent Android companion for organizing Clash of Clans village progression and upgrade tracking."
+  },
+  {
+    path: "/guides",
+    title: "Clash One Guides – Village Imports, Accounts & Widgets",
+    description: "Learn how to import Clash of Clans village data, manage multiple accounts, and use Clash One Android widgets and upgrade notifications."
+  },
+  {
+    path: "/guides/import-village-data",
+    title: "How to Import Clash of Clans Village Data | Clash One",
+    description: "Follow this step-by-step guide to export your Clash of Clans village data and import it into Clash One to track upgrades and progression."
+  },
+  {
+    path: "/guides/manage-multiple-accounts",
+    title: "How to Manage Multiple Clash of Clans Accounts | Clash One",
+    description: "Keep multiple Clash of Clans villages organized in Clash One. Learn how to add accounts and keep each village's progression separate."
+  },
+  {
+    path: "/guides/widgets-and-notifications",
+    title: "Clash of Clans Upgrade Widgets & Notifications | Clash One",
+    description: "Learn how to add Clash One widgets to your Android home screen and troubleshoot upgrade completion notifications."
+  }
+];
+
+const template = await readFile(join(outputDirectory, "index.html"), "utf8");
+const escapeAttribute = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+
+for (const route of routes) {
+  const canonical = new URL(route.path, siteUrl).toString();
+  let html = template
+    .replace(/<title>[^<]*<\/title>/, `<title>${escapeAttribute(route.title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeAttribute(route.description)}" />`)
+    .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeAttribute(route.title)}" />`)
+    .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escapeAttribute(route.description)}" />`)
+    .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonical}" />`)
+    .replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapeAttribute(route.title)}" />`)
+    .replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapeAttribute(route.description)}" />`)
+    .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${canonical}" />`);
+
+  const destination = route.path === "/" ? join(outputDirectory, "index.html") : join(outputDirectory, route.path.slice(1), "index.html");
+  await mkdir(dirname(destination), { recursive: true });
+  await writeFile(destination, html);
+}
+
+console.log(`Generated SEO-ready HTML entry points for ${routes.length} routes.`);
