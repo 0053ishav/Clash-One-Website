@@ -1,4 +1,5 @@
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { Seo } from "../seo/Seo";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
@@ -11,13 +12,9 @@ interface ContentPageProps {
 }
 
 export function ContentPage({ eyebrow, pageTitle, title, description, children }: ContentPageProps) {
-  useEffect(() => {
-    document.title = pageTitle;
-    document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute("content", description);
-  }, [pageTitle, description]);
-
   return (
     <>
+      <Seo title={pageTitle} description={description} path={window.location.pathname} />
       <SiteHeader />
       <main className="content-page">
         <header className="content-hero">
