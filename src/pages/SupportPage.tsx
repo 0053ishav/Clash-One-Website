@@ -1,6 +1,6 @@
 import { ContentPage } from "../components/layout/ContentPage";
 
-const SUPPORT_EMAIL = "strngeapps@gmail.com";
+const SUPPORT_EMAIL = "support@clashwidget.online";
 
 export function SupportPage() {
   return (
