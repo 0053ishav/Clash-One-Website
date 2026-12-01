@@ -14,6 +14,7 @@ export function GuideDetailPage({ slug }: GuideDetailPageProps) {
   return (
     <ContentPage
       eyebrow={`CLASH ONE GUIDE · ${guide.readTime.toUpperCase()}`}
+      pageTitle={`${guide.title} | Clash One Guides`}
       title={guide.title}
       description={guide.description}
     >
