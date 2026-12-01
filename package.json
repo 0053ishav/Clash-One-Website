@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/generate-seo-pages.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cf:deploy": "npm run build && npx wrangler@4 deploy",
+    "cf:dry-run": "npm run build && npx wrangler@4 deploy --dry-run"
   },
   "dependencies": {
     "react": "^19.3.1",
