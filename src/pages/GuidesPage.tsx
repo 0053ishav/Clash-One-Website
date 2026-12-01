@@ -5,6 +5,7 @@ export function GuidesPage() {
   return (
     <ContentPage
       eyebrow="CLASH ONE FIELD NOTES"
+      pageTitle="Guides | Clash One"
       title={<>A better way to<br /><em>get up to speed.</em></>}
       description="Straightforward walkthroughs for importing village data, organizing accounts, and getting more from your Android widgets."
     >
