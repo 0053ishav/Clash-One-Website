@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://clashwidget.online/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://clashwidget.online/features</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://clashwidget.online/about</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://clashwidget.online/guides</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://clashwidget.online/guides/import-village-data</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://clashwidget.online/guides/manage-multiple-accounts</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://clashwidget.online/guides/widgets-and-notifications</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://clashwidget.online/</loc></url>
+  <url><loc>https://clashwidget.online/features</loc></url>
+  <url><loc>https://clashwidget.online/about</loc></url>
+  <url><loc>https://clashwidget.online/guides</loc></url>
+  <url><loc>https://clashwidget.online/guides/import-village-data</loc></url>
+  <url><loc>https://clashwidget.online/guides/manage-multiple-accounts</loc></url>
+  <url><loc>https://clashwidget.online/guides/widgets-and-notifications</loc></url>
+  <url><loc>https://clashwidget.online/privacy-policy</loc></url>
+  <url><loc>https://clashwidget.online/terms-of-service</loc></url>
+  <url><loc>https://clashwidget.online/delete-account</loc></url>
+  <url><loc>https://clashwidget.online/faq</loc></url>
+  <url><loc>https://clashwidget.online/support</loc></url>
 </urlset>
