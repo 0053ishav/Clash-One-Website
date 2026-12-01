@@ -9,7 +9,7 @@ export function SiteFooter() {
       <nav aria-label="Footer navigation">
         <a href="https://clashwidget.online/apps/clash-one/privacy">Privacy</a>
         <a href="https://clashwidget.online/apps/clash-one/terms">Terms</a>
-        <a href="mailto:support@clashwidget.online">Support</a>
+        <a href="mailto:strngeapps@gmail.com">Support</a>
       </nav>
       <span className="copyright">© {new Date().getFullYear()} Strnge Labs</span>
       <small>Clash One is an independent companion app and is not affiliated with Supercell.</small>
