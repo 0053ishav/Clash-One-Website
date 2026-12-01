@@ -118,3 +118,21 @@ html{scroll-behavior:smooth;scroll-padding-top:86px}body{background:var(--canvas
     transform:none!important;
   }
 }
+
+
+/* Alternate the progression composition to create a left-right visual rhythm. */
+.journey-scene{
+  grid-template-areas:"story artwork";
+}
+.journey-scene .scene-story{grid-area:story}
+.journey-scene .scene-townhalls{grid-area:artwork}
+.journey-scene:nth-child(even){
+  grid-template-columns:1.18fr .82fr;
+  grid-template-areas:"artwork story";
+}
+@media(max-width:850px){
+  .journey-scene,.journey-scene:nth-child(even){
+    grid-template-columns:1fr;
+    grid-template-areas:"story" "artwork";
+  }
+}
