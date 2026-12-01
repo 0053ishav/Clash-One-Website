@@ -5,6 +5,7 @@ import { AboutPage } from "./pages/AboutPage";
 import { GuidesPage } from "./pages/GuidesPage";
 import { GuideDetailPage } from "./pages/GuideDetailPage";
 import "./styles/site.css";
+import "./styles/villager-companion.css";
 
 function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
