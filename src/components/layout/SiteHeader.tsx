@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SiGoogleplay } from "react-icons/si";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -28,7 +29,7 @@ export function SiteHeader() {
         <a href="/guides" onClick={closeMenu}>Guides</a>
         <a href="/about" onClick={closeMenu}>About</a>
         <a className="header-cta" href="https://play.google.com/store/apps/details?id=com.strngelabs.clashone" target="_blank" rel="noreferrer" onClick={closeMenu}>
-          Get it on Google Play <span aria-hidden="true">↗</span>
+          <SiGoogleplay aria-hidden="true" focusable="false" /> Get it on Google Play <span aria-hidden="true">↗</span>
         </a>
       </nav>
     </header>
