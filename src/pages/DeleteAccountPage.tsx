@@ -1,6 +1,6 @@
 import { ContentPage } from "../components/layout/ContentPage";
 
-const SUPPORT_EMAIL = "strngeapps@gmail.com";
+const SUPPORT_EMAIL = "support@clashwidget.online";
 const subject = encodeURIComponent("Clash One account deletion request");
 const body = encodeURIComponent(
   "Please delete my Clash One account and associated cloud data.\n\nRegistered email address: \nI understand that this request will be verified before processing."
