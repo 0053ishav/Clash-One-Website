@@ -18,7 +18,8 @@ export function VillagerCompanion({ number, message }: VillagerCompanionProps) {
           alt="Clash of Clans villager"
           width="160"
           height="190"
-          loading="lazy"
+          loading="eager"
+          decoding="async"
           onError={() => setFailed(true)}
         />
       ) : (
