@@ -2,7 +2,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <a className="brand footer-brand" href="/">
-        <span className="brand-mark">C1</span>
+        <img className="brand-icon" src="/icons.png" alt="" aria-hidden="true" />
         <span className="brand-name">CLASH ONE</span>
       </a>
       <p>Plan your village. Own your progression.</p>
