@@ -4,7 +4,7 @@ import { SiteHeader } from "./SiteHeader";
 
 interface ContentPageProps {
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   description: string;
   children: ReactNode;
 }
