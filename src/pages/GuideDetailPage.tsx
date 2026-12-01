@@ -1,10 +1,12 @@
-import { Link, useParams } from "react-router-dom";
 import { ContentPage } from "../components/layout/ContentPage";
 import { guides } from "../data/guides";
 import { NotFoundPage } from "./NotFoundPage";
 
-export function GuideDetailPage() {
-  const { slug } = useParams<{ slug: string }>();
+interface GuideDetailPageProps {
+  slug: string;
+}
+
+export function GuideDetailPage({ slug }: GuideDetailPageProps) {
   const guide = guides.find((item) => item.slug === slug);
 
   if (!guide) return <NotFoundPage />;
@@ -16,13 +18,13 @@ export function GuideDetailPage() {
       description={guide.description}
     >
       <article className="guide-article">
-        <Link className="guide-back" to="/guides">← All guides</Link>
+        <a className="guide-back" href="/guides">← All guides</a>
         {guide.sections.map((section, index) => (
           <section className="guide-article-section" key={section.heading}>
             <span className="guide-section-number">0{index + 1}</span>
             <div>
               <h2>{section.heading}</h2>
-              {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               {section.steps && (
                 <ol>{section.steps.map((step) => <li key={step}>{step}</li>)}</ol>
               )}
@@ -31,7 +33,7 @@ export function GuideDetailPage() {
         ))}
         <div className="guide-article-footer">
           <p>Need another walkthrough?</p>
-          <Link to="/guides">Explore all guides <span aria-hidden="true">↗</span></Link>
+          <a href="/guides">Explore all guides <span aria-hidden="true">↗</span></a>
         </div>
       </article>
     </ContentPage>
