@@ -39,7 +39,7 @@ export function JourneySection() {
           const villager = villagerMoments[scene.id];
           return (
             <article
-              className={`journey-scene scene-tone-${index % 4}`}
+              className={`journey-scene scene-tone-${index % 4} ${activeScene === index ? "is-active" : ""}`}
               key={scene.id}
               data-journey-scene={index}
               aria-label={`Town Hall levels ${scene.levels[0]} and ${scene.levels[1]}`}
