@@ -90,7 +90,7 @@ export function PrivacyPolicyPage() {
             {section.link && <a href={section.link.href}>{section.link.label} ↗</a>}
           </section>
         ))}
-        <p className="legal-contact">Privacy contact: <a href="mailto:strngeapps@gmail.com?subject=Clash%20One%20Privacy%20Request">strngeapps@gmail.com</a></p>
+        <p className="legal-contact">Clash One support: <a href="mailto:support@clashwidget.online?subject=Clash%20One%20Support">support@clashwidget.online</a>. Strnge Labs privacy and company enquiries: <a href="mailto:strngeapps@gmail.com?subject=Privacy%20or%20Company%20Enquiry">strngeapps@gmail.com</a></p>
       </article>
     </ContentPage>
   );
