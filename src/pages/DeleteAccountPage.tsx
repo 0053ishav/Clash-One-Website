@@ -1,8 +1,26 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ContentPage } from "../components/layout/ContentPage";
 
 const SUPPORT_EMAIL = "support@clashwidget.online";
 const DELETION_ENDPOINT = "https://support.clashwidget.online/account-deletion";
+const TURNSTILE_SITEKEY = "0x4AAAAAAGcjALjAory9YGMc";
+
+interface TurnstileApi {
+  render: (container: HTMLElement, options: {
+    sitekey: string;
+    action: string;
+    callback: (token: string) => void;
+    "expired-callback": () => void;
+    "error-callback": () => void;
+  }) => string;
+  remove: (widgetId: string) => void;
+}
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
 
 type SubmissionState =
   | { status: "idle" }
@@ -15,11 +33,46 @@ export function DeleteAccountPage() {
   const [playerTag, setPlayerTag] = useState("");
   const [confirmed, setConfirmed] = useState(false);
   const [website, setWebsite] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const turnstileContainerRef = useRef<HTMLDivElement>(null);
   const [submission, setSubmission] = useState<SubmissionState>({ status: "idle" });
+
+  useEffect(() => {
+    let widgetId: string | undefined;
+    let cancelled = false;
+
+    function renderWidget() {
+      if (cancelled || !window.turnstile || !turnstileContainerRef.current || widgetId) return;
+      widgetId = window.turnstile.render(turnstileContainerRef.current, {
+        sitekey: TURNSTILE_SITEKEY,
+        action: "account_deletion",
+        callback: setTurnstileToken,
+        "expired-callback": () => setTurnstileToken(""),
+        "error-callback": () => setTurnstileToken(""),
+      });
+    }
+
+    if (window.turnstile) {
+      renderWidget();
+    } else {
+      const existingScript = document.querySelector<HTMLScriptElement>('script[src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"]');
+      const script = existingScript ?? document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.defer = true;
+      script.addEventListener("load", renderWidget);
+      if (!existingScript) document.head.appendChild(script);
+    }
+
+    return () => {
+      cancelled = true;
+      if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
+    };
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!confirmed || submission.status === "submitting") return;
+    if (!confirmed || !turnstileToken || submission.status === "submitting") return;
 
     setSubmission({ status: "submitting" });
 
@@ -47,6 +100,7 @@ export function DeleteAccountPage() {
       setPlayerTag("");
       setConfirmed(false);
       setWebsite("");
+      setTurnstileToken("");
     } catch (error) {
       setSubmission({
         status: "error",
@@ -141,7 +195,7 @@ export function DeleteAccountPage() {
                 />
               </div>
 
-              <label className="deletion-confirmation">
+              <div className="deletion-turnstile" ref={turnstileContainerRef} aria-label="Security verification" />\n\n              <label className="deletion-confirmation">
                 <input
                   type="checkbox"
                   required
@@ -158,7 +212,7 @@ export function DeleteAccountPage() {
               <button
                 className="button button-primary deletion-submit"
                 type="submit"
-                disabled={!confirmed || submission.status === "submitting"}
+                disabled={!confirmed || !turnstileToken || submission.status === "submitting"}
               >
                 {submission.status === "submitting" ? "Submitting…" : "Submit deletion request"}
                 {submission.status !== "submitting" && <span aria-hidden="true">↗</span>}
