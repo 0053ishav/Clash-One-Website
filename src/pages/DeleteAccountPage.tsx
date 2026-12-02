@@ -85,6 +85,7 @@ export function DeleteAccountPage() {
           playerTag: playerTag.trim(),
           confirmed,
           website,
+          turnstileToken,
         }),
       });
 
