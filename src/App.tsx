@@ -9,10 +9,23 @@ import { TermsOfServicePage } from "./pages/TermsOfServicePage";
 import { DeleteAccountPage } from "./pages/DeleteAccountPage";
 import { FaqPage } from "./pages/FaqPage";
 import { SupportPage } from "./pages/SupportPage";
+import { APP_BASE_PATH } from "./routes";
 import "./styles/site.css";
 
 function App() {
-  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+  const isLegacyDeletionPath =
+    pathname === "/delete-account" ||
+    pathname === "/apps/clash-one/delete-account";
+  const isAppPath = pathname === APP_BASE_PATH || pathname.startsWith(`${APP_BASE_PATH}/`);
+
+  if (!isAppPath && !isLegacyDeletionPath) {
+    return <NotFoundPage />;
+  }
+
+  const path = isLegacyDeletionPath
+    ? "/delete-account"
+    : pathname.slice(APP_BASE_PATH.length) || "/";
 
   switch (path) {
     case "/":
@@ -28,7 +41,6 @@ function App() {
     case "/terms-of-service":
       return <TermsOfServicePage />;
     case "/delete-account":
-    case "/apps/clash-one/delete-account":
       return <DeleteAccountPage />;
     case "/faq":
       return <FaqPage />;

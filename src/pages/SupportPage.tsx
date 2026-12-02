@@ -1,4 +1,5 @@
 import { ContentPage } from "../components/layout/ContentPage";
+import { APP_ROUTES } from "../routes";
 
 const SUPPORT_EMAIL = "support@clashwidget.online";
 const COMPANY_EMAIL = "strngeapps@gmail.com";
@@ -35,10 +36,10 @@ export function SupportPage() {
         </div>
       </section>
       <section className="support-links">
-        <a href="/guides">Browse setup guides <span aria-hidden="true">↗</span></a>
-        <a href="/faq">Read frequently asked questions <span aria-hidden="true">↗</span></a>
-        <a href="/delete-account">Request account deletion <span aria-hidden="true">↗</span></a>
-        <a href="/privacy-policy">Privacy questions <span aria-hidden="true">↗</span></a>
+        <a href={APP_ROUTES.guides}>Browse setup guides <span aria-hidden="true">↗</span></a>
+        <a href={APP_ROUTES.faq}>Read frequently asked questions <span aria-hidden="true">↗</span></a>
+        <a href={APP_ROUTES.deleteAccount}>Request account deletion <span aria-hidden="true">↗</span></a>
+        <a href={APP_ROUTES.privacy}>Privacy questions <span aria-hidden="true">↗</span></a>
       </section>
     </ContentPage>
   );

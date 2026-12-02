@@ -1,5 +1,6 @@
 import { ContentPage } from "../components/layout/ContentPage";
 import { guides } from "../data/guides";
+import { appPath, APP_ROUTES } from "../routes";
 import { NotFoundPage } from "./NotFoundPage";
 
 interface GuideDetailPageProps {
@@ -19,7 +20,7 @@ export function GuideDetailPage({ slug }: GuideDetailPageProps) {
       description={guide.description}
     >
       <article className="guide-article">
-        <a className="guide-back" href="/guides">← All guides</a>
+        <a className="guide-back" href={APP_ROUTES.guides}>← All guides</a>
         {guide.sections.map((section, index) => (
           <section className="guide-article-section" key={section.heading}>
             <span className="guide-section-number">0{index + 1}</span>
@@ -34,7 +35,7 @@ export function GuideDetailPage({ slug }: GuideDetailPageProps) {
         ))}
         <div className="guide-article-footer">
           <p>Need another walkthrough?</p>
-          <a href="/guides">Explore all guides <span aria-hidden="true">↗</span></a>
+          <a href={appPath("guides")}>Explore all guides <span aria-hidden="true">↗</span></a>
         </div>
       </article>
     </ContentPage>
