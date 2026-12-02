@@ -28,7 +28,7 @@ export function SiteHeader() {
         <a href="/guides" onClick={closeMenu}>Guides</a>
         <a href="/about" onClick={closeMenu}>About</a>
         <a className="header-cta" href="https://play.google.com/store/apps/details?id=com.strngelabs.clashone" target="_blank" rel="noreferrer" onClick={closeMenu}>
-          <SiGoogleplay aria-hidden="true" focusable="false" /> Get it on Google Play <span aria-hidden="true">↗</span>
+          <img className="google-play-mark" src="/play.svg" alt="" aria-hidden="true" /> Get it on Google Play <span aria-hidden="true">↗</span>
         </a>
       </nav>
     </header>
