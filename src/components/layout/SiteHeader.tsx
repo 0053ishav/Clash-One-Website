@@ -30,7 +30,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <a className="brand" href={APP_ROUTES.home} aria-label="Clash One home" onClick={closeMenus}>
-        <img className="brand-icon" src="/apps/clashone/icons.png" alt="" aria-hidden="true" />
+        <img className="brand-icon" src="/icons.png" alt="" aria-hidden="true" />
         <span className="brand-name">CLASH ONE</span>
       </a>
 
@@ -75,7 +75,7 @@ export function SiteHeader() {
           )}
         </div>
         <a className="header-cta" href={GOOGLE_PLAY_URL} target="_blank" rel="noreferrer">
-          <img className="google-play-mark" src="/apps/clashone/play.svg" alt="" aria-hidden="true" />
+          <img className="google-play-mark" src="/play.svg" alt="" aria-hidden="true" />
           Get it on Google Play <span aria-hidden="true">↗</span>
         </a>
       </nav>
@@ -88,7 +88,7 @@ export function SiteHeader() {
           rel="noreferrer"
           aria-label="Get Clash One on Google Play"
         >
-          <img className="google-play-mark" src="/apps/clashone/play.svg" alt="" aria-hidden="true" />
+          <img className="google-play-mark" src="/play.svg" alt="" aria-hidden="true" />
         </a>
         <button
           className={`menu-toggle ${menuOpen ? "is-open" : ""}`}
