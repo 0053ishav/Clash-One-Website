@@ -44,7 +44,24 @@ export function SiteHeader() {
             aria-controls="navigation-mega-menu"
             onClick={() => setMegaMenuOpen((open) => !open)}
           >
-            Explore <span aria-hidden="true">⌄</span>
+            Explore
+            <span className="nav-mega-chevron" aria-hidden="true">
+              <svg
+                viewBox="0 0 16 16"
+                width="16"
+                height="16"
+                fill="none"
+                focusable="false"
+              >
+                <path
+                  d="m4 6 4 4 4-4"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
           </button>
           {megaMenuOpen && (
             <div className="nav-mega-menu" id="navigation-mega-menu">
