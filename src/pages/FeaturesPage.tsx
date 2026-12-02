@@ -49,7 +49,7 @@ export function FeaturesPage() {
       </section>
       <section className="content-cta">
         <div><span className="section-eyebrow">READY WHEN YOU ARE</span><h2>Make your next upgrade count.</h2></div>
-        <a className="button button-primary" href="https://play.google.com/store/apps/details?id=com.strngelabs.clashone" target="_blank" rel="noreferrer">Get Clash One <span aria-hidden="true">↗</span></a>
+        <a className="button button-primary" href="https://play.google.com/store/apps/details?id=com.strngelabs.clashone" target="_blank" rel="noreferrer"><img className="google-play-mark" src="/play.svg" alt="" aria-hidden="true" /> Get it on Google Play</a>
       </section>
     </ContentPage>
   );
