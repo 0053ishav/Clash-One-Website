@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { FeaturesPage } from "./pages/FeaturesPage";
@@ -14,6 +15,16 @@ import "./styles/site.css";
 
 function App() {
   const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+  useEffect(() => {
+    if (pathname === "/") {
+      window.location.replace(`${APP_BASE_PATH}/`);
+    }
+  }, [pathname]);
+
+  if (pathname === "/") {
+    return null;
+  }
+
   const isLegacyDeletionPath =
     pathname === "/delete-account" ||
     pathname === "/apps/clash-one/delete-account";
