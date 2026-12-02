@@ -2,28 +2,59 @@ import { useState, type FormEvent } from "react";
 import { ContentPage } from "../components/layout/ContentPage";
 
 const SUPPORT_EMAIL = "support@clashwidget.online";
+const DELETION_ENDPOINT = "https://support.clashwidget.online/account-deletion";
+
+type SubmissionState =
+  | { status: "idle" }
+  | { status: "submitting" }
+  | { status: "success"; requestId: string }
+  | { status: "error"; message: string };
 
 export function DeleteAccountPage() {
   const [registeredEmail, setRegisteredEmail] = useState("");
   const [playerTag, setPlayerTag] = useState("");
   const [confirmed, setConfirmed] = useState(false);
+  const [website, setWebsite] = useState("");
+  const [submission, setSubmission] = useState<SubmissionState>({ status: "idle" });
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!confirmed || submission.status === "submitting") return;
 
-    const subject = encodeURIComponent("Clash One account deletion request");
-    const body = encodeURIComponent(
-      [
-        "I am requesting deletion of my Clash One account and associated personal data.",
-        "",
-        `Registered email address: ${registeredEmail.trim()}`,
-        `Player tag (optional): ${playerTag.trim() || "Not provided"}`,
-        "",
-        "I understand that account deletion is permanent."
-      ].join("\n")
-    );
+    setSubmission({ status: "submitting" });
 
-    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
+    try {
+      const response = await fetch(DELETION_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          registeredEmail: registeredEmail.trim(),
+          playerTag: playerTag.trim(),
+          confirmed,
+          website,
+        }),
+      });
+
+      const result: { success?: boolean; requestId?: string; error?: string } =
+        await response.json();
+
+      if (!response.ok || !result.success || !result.requestId) {
+        throw new Error(result.error || "We couldn't submit your request. Please try again.");
+      }
+
+      setSubmission({ status: "success", requestId: result.requestId });
+      setRegisteredEmail("");
+      setPlayerTag("");
+      setConfirmed(false);
+      setWebsite("");
+    } catch (error) {
+      setSubmission({
+        status: "error",
+        message: error instanceof Error
+          ? error.message
+          : "Something went wrong. Please email our support team.",
+      });
+    }
   }
 
   return (
@@ -58,44 +89,83 @@ export function DeleteAccountPage() {
 
         <section className="legal-section deletion-form-section">
           <h2>Cannot access the app?</h2>
-          <p>Submit an account deletion request using the form. Your email app will open with the request details filled in. Review the message and send it to our support team.</p>
-          <form className="deletion-form" onSubmit={handleSubmit}>
-            <label htmlFor="deletion-email">Registered email address <span aria-hidden="true">*</span></label>
-            <input
-              id="deletion-email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              value={registeredEmail}
-              onChange={(event) => setRegisteredEmail(event.target.value)}
-              placeholder="The email linked to your Clash One account"
-            />
+          <p>Submit a request here. We will email your request to our support team. This form does not delete your account automatically; we verify ownership and process the request manually.</p>
 
-            <label htmlFor="deletion-player-tag">Player tag <span className="optional-label">(optional)</span></label>
-            <input
-              id="deletion-player-tag"
-              name="playerTag"
-              type="text"
-              value={playerTag}
-              onChange={(event) => setPlayerTag(event.target.value)}
-              placeholder="#PLAYER_TAG"
-            />
-
-            <label className="deletion-confirmation">
+          {submission.status === "success" ? (
+            <div className="deletion-result deletion-result-success" role="status" aria-live="polite">
+              <h3>Request submitted</h3>
+              <p>Your request has been sent to our support team. Keep this reference for follow-up:</p>
+              <strong>{submission.requestId}</strong>
+              <p>We will contact you at the registered email address after reviewing your request.</p>
+              <button className="button button-primary" type="button" onClick={() => setSubmission({ status: "idle" })}>
+                Submit another request
+              </button>
+            </div>
+          ) : (
+            <form className="deletion-form" onSubmit={handleSubmit}>
+              <label htmlFor="deletion-email">Registered email address <span aria-hidden="true">*</span></label>
               <input
-                type="checkbox"
+                id="deletion-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                maxLength={254}
                 required
-                checked={confirmed}
-                onChange={(event) => setConfirmed(event.target.checked)}
+                value={registeredEmail}
+                onChange={(event) => setRegisteredEmail(event.target.value)}
+                placeholder="The email linked to your Clash One account"
               />
-              <span>I understand that account deletion is permanent.</span>
-            </label>
 
-            <button className="button button-primary deletion-submit" type="submit" disabled={!confirmed}>
-              Prepare deletion request <span aria-hidden="true">↗</span>
-            </button>
-          </form>
+              <label htmlFor="deletion-player-tag">Player tag <span className="optional-label">(optional)</span></label>
+              <input
+                id="deletion-player-tag"
+                name="playerTag"
+                type="text"
+                maxLength={16}
+                value={playerTag}
+                onChange={(event) => setPlayerTag(event.target.value.toUpperCase())}
+                placeholder="#PLAYER_TAG"
+                autoCapitalize="characters"
+              />
+
+              <div className="deletion-honeypot" aria-hidden="true">
+                <label htmlFor="deletion-website">Leave this field empty</label>
+                <input
+                  id="deletion-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(event) => setWebsite(event.target.value)}
+                />
+              </div>
+
+              <label className="deletion-confirmation">
+                <input
+                  type="checkbox"
+                  required
+                  checked={confirmed}
+                  onChange={(event) => setConfirmed(event.target.checked)}
+                />
+                <span>I understand that account deletion is permanent.</span>
+              </label>
+
+              {submission.status === "error" && (
+                <p className="deletion-error" role="alert">{submission.message}</p>
+              )}
+
+              <button
+                className="button button-primary deletion-submit"
+                type="submit"
+                disabled={!confirmed || submission.status === "submitting"}
+              >
+                {submission.status === "submitting" ? "Submitting…" : "Submit deletion request"}
+                {submission.status !== "submitting" && <span aria-hidden="true">↗</span>}
+              </button>
+            </form>
+          )}
+
           <p className="legal-contact">Prefer email? Contact <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
         </section>
 
