@@ -50,9 +50,9 @@ const routes = [
     description: "Read the terms that apply when you use the Clash One companion app."
   },
   {
-    path: "/delete-account",
+    path: "/apps/clash-one/delete-account",
     title: "Delete Your Clash One Account",
-    description: "Instructions for requesting deletion of your Clash One account and associated cloud data."
+    description: "Instructions for deleting your Clash One account and associated personal data."
   },
   {
     path: "/faq",
