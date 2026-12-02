@@ -1,4 +1,5 @@
 import { ContentPage } from "../components/layout/ContentPage";
+import { APP_ROUTES } from "../routes";
 
 interface PolicySection {
   heading: string;
@@ -58,7 +59,7 @@ const sections: PolicySection[] = [
     paragraphs: [
       "You can manage app permissions through Android settings. If you use account features, you can request deletion of your Clash One account and associated cloud data from Settings → About → Request account deletion, or by following the instructions on our account deletion page. We may verify account ownership before processing a request and aim to process verified requests within 30 days. Some records may be retained where required by law or to resolve security, fraud, or financial obligations."
     ],
-    link: { href: "/apps/clash-one/delete-account", label: "Read the account deletion instructions" }
+    link: { href: APP_ROUTES.deleteAccount, label: "Read the account deletion instructions" }
   },
   {
     heading: "9. Children's privacy",
