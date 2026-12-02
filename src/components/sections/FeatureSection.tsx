@@ -11,7 +11,7 @@ export function FeatureSection() {
         <span className="section-eyebrow">MADE FOR THE LONG GAME</span>
         <h2>Play your village.<br /><em>Plan the progress.</em></h2>
         <p>Clash One is an Android companion for players who like knowing what is happening across their village.</p>
-        <a className="button button-primary" href="https://play.google.com/store/apps/details?id=com.strngelabs.clashone" target="_blank" rel="noreferrer">Get Clash One <span aria-hidden="true">↗</span></a>
+        <a className="button button-primary" href="https://play.google.com/store/apps/details?id=com.strngelabs.clashone" target="_blank" rel="noreferrer"><img className="google-play-mark" src="/play.svg" alt="" aria-hidden="true" /> Get it on Google Play</a>
       </div>
       <div className="feature-list">
         {features.map((feature) => (
