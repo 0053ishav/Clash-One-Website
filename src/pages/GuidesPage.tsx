@@ -1,5 +1,6 @@
 import { ContentPage } from "../components/layout/ContentPage";
 import { guides } from "../data/guides";
+import { appPath } from "../routes";
 
 export function GuidesPage() {
   return (
@@ -15,7 +16,7 @@ export function GuidesPage() {
             <span className="guide-index">GUIDE 0{index + 1} <i /> {guide.readTime.toUpperCase()}</span>
             <h2>{guide.title}</h2>
             <p>{guide.description}</p>
-            <a href={`/guides/${guide.slug}`}>Read guide <span aria-hidden="true">↗</span></a>
+            <a href={appPath(`guides/${guide.slug}`)}>Read guide <span aria-hidden="true">↗</span></a>
           </article>
         ))}
       </section>
