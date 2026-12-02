@@ -196,7 +196,9 @@ export function DeleteAccountPage() {
                 />
               </div>
 
-              <div className="deletion-turnstile" ref={turnstileContainerRef} aria-label="Security verification" />\n\n              <label className="deletion-confirmation">
+              <div className="deletion-turnstile" ref={turnstileContainerRef} aria-label="Security verification" />
+
+              <label className="deletion-confirmation">
                 <input
                   type="checkbox"
                   required
