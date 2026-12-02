@@ -5,4 +5,3 @@ previews = {}
 
 [assets]
 directory = "./dist"
-binding = "ASSETS"
