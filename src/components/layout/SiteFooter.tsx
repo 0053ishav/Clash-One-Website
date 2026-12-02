@@ -14,7 +14,7 @@ export function SiteFooter() {
         <a href="/support">Support</a>
         <a href="/privacy-policy">Privacy</a>
         <a href="/terms-of-service">Terms</a>
-        <a href="/delete-account">Delete account</a>
+        <a href="/apps/clash-one/delete-account">Delete account</a>
       </nav>
       <span className="copyright">© {new Date().getFullYear()} Strnge Labs</span>
       <small>Clash One is an independent companion app and is not affiliated with Supercell.</small>
