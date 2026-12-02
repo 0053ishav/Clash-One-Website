@@ -54,7 +54,7 @@ const sections: PolicySection[] = [
     ]
   },
   {
-    heading: "7. Your choices and account deletion",
+    heading: "8. Your choices and account deletion",
     paragraphs: [
       "You can manage app permissions through Android settings. If you use account features, you can request deletion of your Clash One account and associated cloud data from Settings → About → Request account deletion, or by following the instructions on our account deletion page. We may verify account ownership before processing a request and aim to process verified requests within 30 days. Some records may be retained where required by law or to resolve security, fraud, or financial obligations."
     ],
