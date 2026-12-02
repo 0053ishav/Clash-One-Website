@@ -9,7 +9,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <a className="brand" href={APP_ROUTES.home} aria-label="Clash One home" onClick={closeMenu}>
-        <img className="brand-icon" src="/icons.png" alt="" aria-hidden="true" />
+        <img className="brand-icon" src="/apps/clashone/icons.png" alt="" aria-hidden="true" />
         <span className="brand-name">CLASH ONE</span>
       </a>
       <button
@@ -29,7 +29,7 @@ export function SiteHeader() {
         <a href={APP_ROUTES.guides} onClick={closeMenu}>Guides</a>
         <a href={APP_ROUTES.about} onClick={closeMenu}>About</a>
         <a className="header-cta" href="https://play.google.com/store/apps/details?id=com.strngelabs.clashone" target="_blank" rel="noreferrer" onClick={closeMenu}>
-          <img className="google-play-mark" src="/play.svg" alt="" aria-hidden="true" /> Get it on Google Play <span aria-hidden="true">↗</span>
+          <img className="google-play-mark" src="/apps/clashone/play.svg" alt="" aria-hidden="true" /> Get it on Google Play <span aria-hidden="true">↗</span>
         </a>
       </nav>
     </header>
