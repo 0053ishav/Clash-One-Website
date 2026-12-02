@@ -4,12 +4,12 @@ export function HeroSection() {
   return (
     <section className="hero-section" id="home" aria-labelledby="hero-title">
       <div className="hero-landscape" aria-hidden="true">
-        <div className="hero-cloud hero-cloud-one" />
-        <div className="hero-cloud hero-cloud-two" />
-        <div className="hero-hill hero-hill-back" />
-        <div className="hero-hill hero-hill-front" />
-        <div className="hero-grass" />
-      </div>
+  <img
+    className="hero-background-svg"
+    src="/images/hero-background.webp"
+    alt=""
+  />
+</div>
       <div className="hero-content">
         <span className="hero-eyebrow"><i /> THE VILLAGE KEEPS EVOLVING</span>
         <h1 id="hero-title">Your next chapter<br /><em>starts here.</em></h1>
