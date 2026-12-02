@@ -1,4 +1,5 @@
 import { ContentPage } from "../components/layout/ContentPage";
+import { APP_ROUTES } from "../routes";
 
 const questions = [
   {
@@ -68,7 +69,7 @@ export function FaqPage() {
           <span className="section-eyebrow">STILL NEED A HAND?</span>
           <h2>We can help you get back on track.</h2>
         </div>
-        <a className="button button-primary" href="/support">Contact support <span aria-hidden="true">↗</span></a>
+        <a className="button button-primary" href={APP_ROUTES.support}>Contact support <span aria-hidden="true">↗</span></a>
       </section>
     </ContentPage>
   );
