@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { SiGoogleplay } from "react-icons/si";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
