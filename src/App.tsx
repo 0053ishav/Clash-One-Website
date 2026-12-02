@@ -28,6 +28,7 @@ function App() {
     case "/terms-of-service":
       return <TermsOfServicePage />;
     case "/delete-account":
+    case "/apps/clash-one/delete-account":
       return <DeleteAccountPage />;
     case "/faq":
       return <FaqPage />;
