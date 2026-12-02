@@ -38,6 +38,7 @@ export function DeleteAccountPage() {
   const turnstileContainerRef = useRef<HTMLDivElement>(null);
   const turnstileWidgetIdRef = useRef<string | null>(null);
   const [submission, setSubmission] = useState<SubmissionState>({ status: "idle" });
+  const isFormVisible = submission.status !== "success";
 
   useEffect(() => {
     let widgetId: string | undefined;
@@ -72,7 +73,7 @@ export function DeleteAccountPage() {
       if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
       turnstileWidgetIdRef.current = null;
     };
-  }, []);
+  }, [isFormVisible]);
 
   function resetTurnstile() {
     setTurnstileToken("");
@@ -156,8 +157,6 @@ export function DeleteAccountPage() {
           <h2>Cannot access the app?</h2>
           <p>Submit a request here. We will email your request to our support team. This form does not delete your account automatically; we verify ownership and process the request manually.</p>
 
-          <div className="deletion-turnstile" ref={turnstileContainerRef} aria-label="Security verification" />
-
           {submission.status === "success" ? (
             <div className="deletion-result deletion-result-success" role="status" aria-live="polite">
               <h3>Request submitted</h3>
@@ -207,6 +206,8 @@ export function DeleteAccountPage() {
                   onChange={(event) => setWebsite(event.target.value)}
                 />
               </div>
+
+              <div className="deletion-turnstile" ref={turnstileContainerRef} aria-label="Security verification" />
 
               <label className="deletion-confirmation">
                 <input
