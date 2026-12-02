@@ -38,6 +38,37 @@ const routes = [
     path: "/guides/widgets-and-notifications",
     title: "Clash of Clans Upgrade Widgets & Notifications | Clash One",
     description: "Learn how to add Clash One widgets to your Android home screen and troubleshoot upgrade completion notifications."
+  },
+  {
+    path: "/privacy-policy",
+    title: "Privacy Policy | Clash One",
+    description: "Learn how Clash One handles account, village, diagnostic, and app usage information."
+  },
+  {
+    path: "/terms-of-service",
+    title: "Terms of Service | Clash One",
+    description: "Read the terms that apply when you use the Clash One companion app."
+  },
+  {
+    path: "/apps/clash-one/delete-account",
+    title: "Delete Your Clash One Account",
+    description: "Instructions for deleting your Clash One account and associated personal data."
+  },
+  {
+    path: "/faq",
+    title: "FAQ | Clash One",
+    description: "Answers about importing village data, managing accounts, widgets, notifications, and Clash One accounts."
+  },
+  {
+    path: "/support",
+    title: "Support | Clash One",
+    description: "Get help with Clash One imports, accounts, Android widgets, notifications, and privacy requests."
+  },
+  {
+    path: "/404",
+    title: "Page not found | Clash One",
+    description: "The page you requested could not be found.",
+    noIndex: true
   }
 ];
 
@@ -49,6 +80,7 @@ for (const route of routes) {
   let html = template
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeAttribute(route.title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeAttribute(route.description)}" />`)
+    .replace(/<meta name="robots"[^>]*>/, `<meta name="robots" content="${route.noIndex ? "noindex, nofollow" : "index, follow, max-image-preview:large"}" />`)
     .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeAttribute(route.title)}" />`)
     .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escapeAttribute(route.description)}" />`)
     .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonical}" />`)
