@@ -20,7 +20,7 @@ export function DeleteAccountPage() {
         `Player tag (optional): ${playerTag.trim() || "Not provided"}`,
         "",
         "I understand that account deletion is permanent."
-      ].join("\\n")
+      ].join("\n")
     );
 
     window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
