@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 
 const outputDirectory = "dist";
 const siteUrl = "https://clashwidget.online";
-const appBasePath = "/apps/clashone";
+const appBasePath = "/apps/clash-one";
 const routes = [
   {
     path: `${appBasePath}/`,
