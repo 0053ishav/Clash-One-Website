@@ -76,7 +76,7 @@ const sections: PolicySection[] = [
   {
     heading: "11. Changes and contact",
     paragraphs: [
-      "We may update this policy as the app or applicable requirements change. We will update the date shown on this page when we do. For privacy questions or requests, contact strngeapps@gmail.com."
+      "We may update this policy as the app or applicable requirements change. We will update the date shown on this page when we do. For privacy questions or requests, contact support@clashone.app."
     ]
   }
 ];
@@ -98,7 +98,7 @@ export function PrivacyPolicyPage() {
             {section.link && <a href={section.link.href}>{section.link.label} ↗</a>}
           </section>
         ))}
-        <p className="legal-contact">Clash One support: <a href="mailto:support@clashwidget.online?subject=Clash%20One%20Support">support@clashwidget.online</a>. Strnge Labs privacy and company enquiries: <a href="mailto:strngeapps@gmail.com?subject=Privacy%20or%20Company%20Enquiry">strngeapps@gmail.com</a></p>
+        <p className="legal-contact">Clash One support: <a href="mailto:support@clashone.app?subject=Clash%20One%20Support">support@clashone.app</a>. Strnge Labs privacy and company enquiries: <a href="mailto:strngeapps@gmail.com?subject=Privacy%20or%20Company%20Enquiry">strngeapps@gmail.com</a></p>
       </article>
     </ContentPage>
   );

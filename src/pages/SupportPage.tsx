@@ -1,7 +1,7 @@
 import { ContentPage } from "../components/layout/ContentPage";
 import { APP_ROUTES } from "../routes";
 
-const SUPPORT_EMAIL = "support@clashwidget.online";
+const SUPPORT_EMAIL = "support@clashone.app";
 const COMPANY_EMAIL = "strngeapps@gmail.com";
 
 export function SupportPage() {

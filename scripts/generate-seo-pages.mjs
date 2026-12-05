@@ -1,72 +1,72 @@
-import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
 const outputDirectory = "dist";
-const siteUrl = "https://clashwidget.online";
-const appBasePath = "/apps/clashone";
+const siteUrl = "https://clashone.app";
+
 const routes = [
   {
-    path: `${appBasePath}/`,
+    path: `/`,
     title: "Clash One – Clash of Clans Upgrade Tracker & Village Progress",
     description: "Track Clash of Clans builders, upgrades, heroes, troops and village progression. Import your village data and manage your progress with Clash One for Android."
   },
   {
-    path: `${appBasePath}/features`,
+    path: `/features`,
     title: "Clash One Features – Village, Builder & Upgrade Tracking",
     description: "Explore Clash One features for Clash of Clans: village progression, multiple account management, Android widgets, upgrade notifications and progression insights."
   },
   {
-    path: `${appBasePath}/about`,
+    path: `/about`,
     title: "About Clash One – An Independent Clash of Clans Companion",
     description: "Learn why Strnge Labs built Clash One, an independent Android companion for organizing Clash of Clans village progression and upgrade tracking."
   },
   {
-    path: `${appBasePath}/guides`,
+    path: `/guides`,
     title: "Clash One Guides – Village Imports, Accounts & Widgets",
     description: "Learn how to import Clash of Clans village data, manage multiple accounts, and use Clash One Android widgets and upgrade notifications."
   },
   {
-    path: `${appBasePath}/guides/import-village-data`,
+    path: `/guides/import-village-data`,
     title: "How to Import Clash of Clans Village Data | Clash One",
     description: "Follow this step-by-step guide to export your Clash of Clans village data and import it into Clash One to track upgrades and progression."
   },
   {
-    path: `${appBasePath}/guides/manage-multiple-accounts`,
+    path: `/guides/manage-multiple-accounts`,
     title: "How to Manage Multiple Clash of Clans Accounts | Clash One",
     description: "Keep multiple Clash of Clans villages organized in Clash One. Learn how to add accounts and keep each village's progression separate."
   },
   {
-    path: `${appBasePath}/guides/widgets-and-notifications`,
+    path: `/guides/widgets-and-notifications`,
     title: "Clash of Clans Upgrade Widgets & Notifications | Clash One",
     description: "Learn how to add Clash One widgets to your Android home screen and troubleshoot upgrade completion notifications."
   },
   {
-    path: `${appBasePath}/privacy-policy`,
+    path: `/privacy-policy`,
     title: "Privacy Policy | Clash One",
     description: "Learn how Clash One handles account, village, diagnostic, and app usage information."
   },
   {
-    path: `${appBasePath}/terms-of-service`,
+    path: `/terms-of-service`,
     title: "Terms of Service | Clash One",
     description: "Read the terms that apply when you use the Clash One companion app."
   },
   {
-    path: `${appBasePath}/delete-account`,
+    path: `/delete-account`,
     title: "Delete Your Clash One Account",
     description: "Instructions for deleting your Clash One account and associated personal data."
   },
   {
-    path: `${appBasePath}/faq`,
+    path: `/faq`,
     title: "FAQ | Clash One",
     description: "Answers about importing village data, managing accounts, widgets, notifications, and Clash One accounts."
   },
   {
-    path: `${appBasePath}/support`,
+    path: `/support`,
     title: "Support | Clash One",
     description: "Get help with Clash One imports, accounts, Android widgets, notifications, and privacy requests."
   },
   {
-    path: `${appBasePath}/404`,
+    path: `/404`,
     title: "Page not found | Clash One",
     description: "The page you requested could not be found.",
     noIndex: true
@@ -93,13 +93,5 @@ for (const route of routes) {
   await mkdir(dirname(destination), { recursive: true });
   await writeFile(destination, html);
 }
-
-const appAssetDirectory = join(outputDirectory, appBasePath.slice(1));
-await mkdir(appAssetDirectory, { recursive: true });
-await Promise.all(
-  ["icons.png", "play.svg"].map((asset) =>
-    copyFile(join(outputDirectory, asset), join(appAssetDirectory, asset))
-  )
-);
 
 console.log(`Generated SEO-ready HTML entry points for ${routes.length} routes.`);

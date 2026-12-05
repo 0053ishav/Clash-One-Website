@@ -1,5 +1,5 @@
-const SITE_URL = "https://clashwidget.online";
-const APP_URL = `${SITE_URL}/apps/clashone/`;
+const SITE_URL = "https://clashone.app";
+const APP_URL = `${SITE_URL}/`;
 
 export const homeStructuredData = {
   "@context": "https://schema.org",

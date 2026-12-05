@@ -2,6 +2,7 @@ name = "clash-one-website"
 compatibility_date = "2026-12-02"
 preview_urls = true
 previews = {}
+routes = [{ pattern = "clashone.app/*", zone_name = "clashone.app" }]
 
 [assets]
 directory = "./dist"

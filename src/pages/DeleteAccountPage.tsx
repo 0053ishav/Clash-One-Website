@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ContentPage } from "../components/layout/ContentPage";
 
-const SUPPORT_EMAIL = "support@clashwidget.online";
+const SUPPORT_EMAIL = "support@clashone.app";
 const DELETION_ENDPOINT = "https://support.clashwidget.online/account-deletion";
 const TURNSTILE_SITEKEY = "0x4AAAAAAGcjALjAory9YGMc";
 

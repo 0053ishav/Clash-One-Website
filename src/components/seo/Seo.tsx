@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const SITE_URL = "https://clashwidget.online";
+const SITE_URL = "https://clashone.app";
 
 interface SeoProps {
   title: string;
@@ -57,4 +57,3 @@ export function Seo({ title, description, path, type = "website", noIndex = fals
   }, [title, description, path, type, noIndex, structuredData]);
   return null;
 }
-
