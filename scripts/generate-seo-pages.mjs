@@ -2,8 +2,8 @@ import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
 const outputDirectory = "dist";
-const siteUrl = "https://clashwidget.online";
-const appBasePath = "/apps/clash-one";
+const siteUrl = "https://clashone.app";
+const appBasePath = "";
 const routes = [
   {
     path: `${appBasePath}/`,
@@ -93,13 +93,5 @@ for (const route of routes) {
   await mkdir(dirname(destination), { recursive: true });
   await writeFile(destination, html);
 }
-
-const appAssetDirectory = join(outputDirectory, appBasePath.slice(1));
-await mkdir(appAssetDirectory, { recursive: true });
-await Promise.all(
-  ["icons.png", "play.svg"].map((asset) =>
-    copyFile(join(outputDirectory, asset), join(appAssetDirectory, asset))
-  )
-);
 
 console.log(`Generated SEO-ready HTML entry points for ${routes.length} routes.`);
