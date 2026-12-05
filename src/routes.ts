@@ -1,8 +1,8 @@
-export const APP_BASE_PATH = "/apps/clash-one";
+export const APP_BASE_PATH = "";
 
 export function appPath(path = ""): string {
   const normalizedPath = path.replace(/^\/+|\/+$/g, "");
-  return normalizedPath ? `${APP_BASE_PATH}/${normalizedPath}` : `${APP_BASE_PATH}/`;
+  return normalizedPath ? `/${normalizedPath}` : "/";
 }
 
 export const APP_ROUTES = {
