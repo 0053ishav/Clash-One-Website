@@ -29,7 +29,7 @@ export function TermsOfServicePage() {
             <p>{body}</p>
           </section>
         ))}
-        <p className="legal-contact">Clash One support: <a href="mailto:support@clashwidget.online?subject=Clash%20One%20Support">support@clashwidget.online</a>. Legal and Strnge Labs enquiries: <a href="mailto:strngeapps@gmail.com?subject=Clash%20One%20Legal%20Question">strngeapps@gmail.com</a></p>
+        <p className="legal-contact">Clash One support: <a href="mailto:support@clashone.app?subject=Clash%20One%20Support">support@clashone.app</a>. Legal and Strnge Labs enquiries: <a href="mailto:strngeapps@gmail.com?subject=Clash%20One%20Legal%20Question">strngeapps@gmail.com</a></p>
         <p className="legal-reference">See the <a href="https://supercell.com/en/fan-content-policy/" target="_blank" rel="noreferrer">Supercell Fan Content Policy</a> and the <a href="https://developer.clashofclans.com/" target="_blank" rel="noreferrer">Clash of Clans API documentation</a>.</p>
       </article>
     </ContentPage>
