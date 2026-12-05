@@ -42,7 +42,7 @@ function getLegacyRedirectPath(pathname: string): string | null {
 }
 
 function App() {
-  const pathname = window.location.pathname.replace(/\\/+$/, "") || "/";
+  const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
   const isAppPath = pathname === APP_BASE_PATH || pathname.startsWith(`${APP_BASE_PATH}/`);
 
   useEffect(() => {
