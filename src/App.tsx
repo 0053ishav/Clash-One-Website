@@ -10,33 +10,52 @@ import { TermsOfServicePage } from "./pages/TermsOfServicePage";
 import { DeleteAccountPage } from "./pages/DeleteAccountPage";
 import { FaqPage } from "./pages/FaqPage";
 import { SupportPage } from "./pages/SupportPage";
-import { APP_BASE_PATH } from "./routes";
+import { APP_BASE_PATH, APP_ROUTES } from "./routes";
 import "./styles/site.css";
 
+const LEGACY_BASE_PATH = "/apps/clashone";
+
+function getLegacyRedirectPath(pathname: string): string | null {
+  if (pathname === "/") return APP_ROUTES.home;
+
+  if (pathname === LEGACY_BASE_PATH || pathname.startsWith(`${LEGACY_BASE_PATH}/`)) {
+    return `${APP_BASE_PATH}${pathname.slice(LEGACY_BASE_PATH.length)}`;
+  }
+
+  const legacyRoutes: Record<string, string> = {
+    "/features": APP_ROUTES.features,
+    "/about": APP_ROUTES.about,
+    "/guides": APP_ROUTES.guides,
+    "/privacy": APP_ROUTES.privacy,
+    "/privacy-policy": APP_ROUTES.privacy,
+    "/terms": APP_ROUTES.terms,
+    "/terms-of-service": APP_ROUTES.terms,
+    "/delete-account": APP_ROUTES.deleteAccount,
+    "/faq": APP_ROUTES.faq,
+    "/support": APP_ROUTES.support,
+  };
+
+  if (legacyRoutes[pathname]) return legacyRoutes[pathname];
+  if (pathname.startsWith("/guides/")) return `${APP_ROUTES.guides}/${pathname.slice("/guides/".length)}`;
+
+  return null;
+}
+
 function App() {
-  const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+  const pathname = window.location.pathname.replace(/\\/+$/, "") || "/";
+  const isAppPath = pathname === APP_BASE_PATH || pathname.startsWith(`${APP_BASE_PATH}/`);
+
   useEffect(() => {
-    if (pathname === "/") {
-      window.location.replace(`${APP_BASE_PATH}/`);
+    const redirectPath = getLegacyRedirectPath(pathname);
+    if (redirectPath) {
+      window.location.replace(`${redirectPath}${window.location.search}${window.location.hash}`);
     }
   }, [pathname]);
 
-  if (pathname === "/") {
-    return null;
-  }
+  if (getLegacyRedirectPath(pathname)) return null;
+  if (!isAppPath) return <NotFoundPage />;
 
-  const isLegacyDeletionPath =
-    pathname === "/delete-account" ||
-    pathname === "/apps/clash-one/delete-account";
-  const isAppPath = pathname === APP_BASE_PATH || pathname.startsWith(`${APP_BASE_PATH}/`);
-
-  if (!isAppPath && !isLegacyDeletionPath) {
-    return <NotFoundPage />;
-  }
-
-  const path = isLegacyDeletionPath
-    ? "/delete-account"
-    : pathname.slice(APP_BASE_PATH.length) || "/";
+  const path = pathname.slice(APP_BASE_PATH.length) || "/";
 
   switch (path) {
     case "/":
