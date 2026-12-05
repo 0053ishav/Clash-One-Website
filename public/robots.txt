@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://clashwidget.online/sitemap.xml
+Sitemap: https://clashone.app/sitemap.xml
